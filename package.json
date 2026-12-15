@@ -2,7 +2,7 @@
   "name": "markdump",
   "displayName": "MarkDump",
   "description": "Download Markdown images and replace remote links with local paths, using markdown.copyFiles.destination or a custom folder.",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "icon": "images/icon.png",
   "author": "wjc133",
   "publisher": "TinyFunction",
