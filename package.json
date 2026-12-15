@@ -1,7 +1,7 @@
 {
   "name": "markdump",
   "displayName": "MarkDump",
-  "description": "This plugin will detect the markdown document image link, and automatically download to the file directory under the img directory. Then replace the image link in the document with the local image.",
+  "description": "Download Markdown images and replace remote links with local paths, using markdown.copyFiles.destination or a custom folder.",
   "version": "0.0.4",
   "icon": "images/icon.png",
   "author": "wjc133",
@@ -13,6 +13,11 @@
     "Other"
   ],
   "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
@@ -37,12 +42,12 @@
           "markdump.download.defaultDir": {
             "type": "string",
             "default": "img",
-            "description": "The default directory name to store downloaded images"
+            "markdownDescription": "Image directory inside the workspace when no `#markdown.copyFiles.destination#` rule matches. Relative paths start at the Markdown file's folder."
           },
           "markdump.download.silent": {
             "type": "boolean",
             "default": false,
-            "description": "don't prompt me to specify a custom path for each download."
+            "markdownDescription": "Use the default folder without prompting when no `#markdown.copyFiles.destination#` rule matches."
           },
           "markdump.image.rename": {
             "type": "string",
@@ -62,26 +67,18 @@
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",
-    "test": "vscode-test",
+    "test": "node --test out/test/security.test.js && node .vscode-test.mjs",
     "package": "npm vsce package",
     "publish": "npm vsce publish"
   },
   "devDependencies": {
-    "@types/fs-extra": "^11.0.4",
-    "@types/mocha": "^10.0.9",
     "@types/node": "20.x",
-    "@types/vscode": "^1.95.0",
+    "@types/vscode": "1.95.0",
     "@typescript-eslint/eslint-plugin": "^8.10.0",
     "@typescript-eslint/parser": "^8.7.0",
-    "@vscode/test-cli": "^0.0.10",
     "@vscode/test-electron": "^2.4.1",
     "eslint": "^9.13.0",
     "typescript": "^5.6.3"
-  },
-  "dependencies": {
-    "axios": "^1.7.8",
-    "fs-extra": "^11.2.0",
-    "path": "^0.12.7"
   },
   "repository": {
     "type": "git",
